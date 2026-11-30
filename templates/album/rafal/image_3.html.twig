@@ -1,4 +1,4 @@
-<div class="frame-thumb frame-thumb-left col-4 text-center vcenter">
+<div class="frame-thumb frame-thumb-left col-6 text-right">
     <a href="{{ getRoute(item.slug) }}">
         <img src="{{ images[0].filePath.thumbPublicPath }}" class="img-fluid"
              width="{{ images[0].imageDetails.thumbWidth }}"
@@ -7,7 +7,7 @@
     </a>
 </div>
 
-<div class="frame-thumb col-4 text-center vcenter">
+<div class="frame-thumb frame-thumb-right col-6 text-left">
     <a href="{{ getRoute(item.slug) }}">
         <img src="{{ images[1].filePath.thumbPublicPath }}" class="img-fluid"
              width="{{ images[1].imageDetails.thumbWidth }}"
@@ -16,7 +16,7 @@
     </a>
 </div>
 
-<div class="frame-thumb frame-thumb-right col-4 text-center vcenter">
+<div class="frame-thumb col-6 offset-3 text-center">
     <a href="{{ getRoute(item.slug) }}">
         <img src="{{ images[2].filePath.thumbPublicPath }}" class="img-fluid"
              width="{{ images[2].imageDetails.thumbWidth }}"
