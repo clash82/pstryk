@@ -156,10 +156,6 @@ footer {
     color: #6f931f;
     text-decoration: none;
   }
-
-  .row div {
-    margin-bottom: 2em;
-  }
 }
 
 .footer-details {
@@ -181,4 +177,22 @@ footer {
   background: #404040 !important;
   border-color: #404040 !important;
   color: #ccc !important;
+}
+
+.logo-stalker {
+  padding: 2em;
+}
+
+.partner-links #promoted {
+  margin-bottom: 2em;
+  padding: 0.7em 1em 1em 1em !important;
+  background: #2c2c2c;
+  border-radius: 0.8em;
+  display: inline-block !important;
+}
+
+@media (max-width: 992px) {
+  .partner-links #promoted {
+    margin-top: 2em;
+  }
 }

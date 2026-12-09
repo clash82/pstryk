@@ -39,20 +39,18 @@
                         <a href="{{ album.feedUrl }}" target="_blank">zasubskrybuj kanał RSS</a><br>
                         Przejrzyj listę <a href="{{ getRoute('sitemap') }}">wszystkich albumów</a>
                     </div>
-                    <div class="col-12 col-md-2 text-center footer-social">
-                        <div class="svg-story"></div>
+                    <div class="col-6 offset-3 offset-md-0 col-md-2 text-center footer-social">
+                        <a href="/"><img src="{{ asset('assets/images/album/stalker/logo.png') }}" class="img-fluid logo-stalker" alt="Stalker logo"></a>
                     </div>
                     <div class="footer-details col-12 col-md-5 text-center align-self-center">
                         Z potrzeby serca &copy; 2012 ‒ {{ 'now'|date('Y') }} <a href="https://toborek.info" target="_blank">Rafał Toborek</a>
-                        <br>
-                        Proszę nie upubliczniać bez wcześniejszej zgody
                     </div>
                 </div>
 
                 {{ getSeoButtons({
                     'backgroundColor': '#343434',
                     'fontColor': '#434343',
-                    'hoverBackgroundColor': '#2e2e2e',
+                    'hoverBackgroundColor': '#6f931f',
                     'hoverFontColor': '#ccc',
                     'fontSize': '12px',
                     'anchorPadding': '8px 7px',

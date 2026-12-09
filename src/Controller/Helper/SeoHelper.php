@@ -48,7 +48,7 @@ class SeoHelper
                 }
             </style>
             <div class="row">
-                <div class="col-12 text-center">$buttons</div>
+                <div class="col-12 text-center partner-links">$buttons</div>
             </div>
         TEXT;
     }
