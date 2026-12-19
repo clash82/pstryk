@@ -1,0 +1,19 @@
+{% set slides = images|slice(0, slideshow_max_slides) %}
+<div class="frame-thumb frame-slideshow col-12 text-center">
+    <div class="slideshow" data-slideshow data-interval="{{ slideshow_interval }}" style="--slideshow-fade: {{ slideshow_fade }}ms">
+        {% for image in slides %}
+            <a href="{{ getRoute(item.slug) }}" class="slideshow-slide{{ loop.first ? ' is-active' : '' }}"{{ loop.first ? '' : ' tabindex="-1" aria-hidden="true"' }}>
+                <img src="{{ image.filePath.thumbPublicPath }}" class="img-fluid"
+                     width="{{ image.imageDetails.thumbWidth }}"
+                     height="{{ image.imageDetails.thumbHeight }}"
+                     alt="{{ item.title }}">
+                {% if slides|length > 1 %}
+                    {% set slide_index = loop.index0 %}
+                    <span class="slideshow-dots" aria-hidden="true">
+                        {% for i in 0..(slides|length - 1) %}<span class="slideshow-dot{{ i == slide_index ? ' is-current' : '' }}"></span>{% endfor %}
+                    </span>
+                {% endif %}
+            </a>
+        {% endfor %}
+    </div>
+</div>

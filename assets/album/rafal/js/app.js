@@ -11,4 +11,8 @@ global.baguetteBox = baguetteBox;
 const timeAgo = require('timeago.js/lib/full');
 global.timeAgo = timeAgo;
 
+require('./slideshow');
+require('./scroll_arrows');
+require('./scroll_to_title');
+
 console.log('Hello Webpack Encore! Edit me in assets/rafal/js/app.js');

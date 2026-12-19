@@ -2,13 +2,17 @@
 
 {% block title %}Rafał Toborek{% endblock %}
 {% block description %}Tutaj opowiadam coś o sobie.{% endblock %}
+{% set slideshow_interval = 2000 %}
+{% set slideshow_fade = 1000 %}
+{% set slideshow_max_slides = 4 %}
+
 {% block image %}{% if items[0] is defined and items[0].getMainImage(show_hidden|default(false)) is not empty %}{{ getRoute(null) }}/{{ items[0].getMainImage(show_hidden|default(false)).filePath.thumbPublicPath }}{% endif %}{% endblock %}
 
 {% block body %}
     {% if items is defined %}
         {% for item in items %}
             <div class="row frame">
-                <div class="frame-title col-12 text-center">
+                <div class="frame-title col-12 text-center" data-scroll-target>
                     <a href="{{ getRoute(item.slug) }}">{{ item.title }}{{ include('album/parts/hidden_badge.html.twig') }}</a>
                 </div>
 
@@ -24,7 +28,7 @@
 
                 {% if item.getMainImage(show_hidden|default(false)) is not empty %}
                     {% set images = item.getVisibleImages(show_hidden|default(false)) %}
-                    {% include 'album/rafal/image_' ~ (images|length > 4 ? 4 : images|length) ~ '.html.twig' %}
+                    {% include 'album/rafal/slideshow.html.twig' %}
                 {% endif %}
             </div>
         {% endfor %}
