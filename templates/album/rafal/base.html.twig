@@ -18,6 +18,9 @@
         <meta property="og:title" content="{{ block('title') }}">
         <meta property="og:description" content="{{ block('description')|striptags }}">
         <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+        <meta name="color-scheme" content="light dark">
+        <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+        <meta name="theme-color" content="#222222" media="(prefers-color-scheme: dark)">
         <link rel="shortcut icon" type="image/x-icon" href="{{ asset('assets/images/favicon/rafal.png') }}">
         <link rel="alternate" type="application/rss+xml" title="{{ album.title }} RSS" href="{{ album.feedUrl }}">
         <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml">
@@ -25,9 +28,15 @@
     <body>
         <div class="container">
             <header class="text-center row">
-                <div class="col-sm-4 offset-sm-4 col-8 offset-2">
-                    <a href="/">
-                        <img src="{{ asset('assets/images/album/rafal/logo.png') }}" alt="{{ album.title }}" class="img-fluid">
+                <div class="col-12">
+                    <a href="/" class="logo" aria-label="{{ album.title }}">
+                        <span class="logo-lockup">
+                            <span class="logo-eye" aria-hidden="true"><span class="logo-iris"></span></span>
+                            <span class="logo-text">
+                                <span class="logo-name">RAFAŁ</span>
+                                <span class="logo-tagline">STORY</span>
+                            </span>
+                        </span>
                     </a>
                 </div>
             </header>
@@ -44,7 +53,7 @@
                         Przejrzyj listę <a href="{{ getRoute('sitemap') }}">wszystkich albumów</a>
                     </div>
                     <div class="col-12 col-md-2 text-center footer-social">
-                        <div class="svg-story"></div>
+                        <a href="/" class="footer-camera"></a>
                     </div>
                     <div class="col-12 col-md-5 text-center align-self-center">
                         Z potrzeby serca &copy; 2006-{{ 'now'|date('Y') }}  <a href="https://toborek.info" target="_blank">Rafał Toborek</a>
@@ -53,7 +62,7 @@
 
                 {{ getSeoButtons({
                     'backgroundColor': '#f3f3f3',
-                    'fontColor': '#777777',
+                    'fontColor': '#d9d9d9',
                     'hoverBackgroundColor': '#222222',
                     'hoverFontColor': '#ffffff',
                     'fontSize': '12px',
@@ -63,6 +72,8 @@
                 })|raw }}
             </footer>
         </div>
+
+        {{ include('album/rafal/scroll_arrows.html.twig') }}
 
         {{ encore_entry_script_tags(album.slug) }}
         {{ getMatomoCode(21)|raw }}

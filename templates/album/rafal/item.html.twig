@@ -6,7 +6,7 @@
 
 {% block body %}
     <div class="row frame-item">
-        <div class="frame-item-title col-12 text-center">
+        <div class="frame-item-title col-12 text-center" data-scroll-on-load data-scroll-target>
             {{ item.title }}{{ include('album/parts/hidden_badge.html.twig') }}
         </div>
 
@@ -20,9 +20,10 @@
             </div>
         {% endif %}
 
+        {# the title stands in for the first image as an arrow / Page Down target: the page loads scrolled to it, with the first image right below #}
         <div class="container frame-item-image-gallery">
             {% for image in item.getVisibleImages(show_hidden|default(false)) %}
-                <div class="frame-item-thumb col-12 text-center">
+                <div class="frame-item-thumb col-12 text-center"{% if not loop.first %} data-scroll-target{% endif %}>
                     <a href="{{ image.filePath.imagePublicPath }}">
                         <img src="{{ image.filePath.thumbPublicPath }}" class="img-fluid"
                              width="{{ image.imageDetails.thumbWidth }}"

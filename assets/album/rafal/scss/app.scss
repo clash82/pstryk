@@ -1,17 +1,38 @@
-// Plain, light theme: white page, near-black text, a single grey for secondary
-// text and hairlines. No accent colours - the photographs are the only colour on
-// the page. Colour / decoration only; the HTML layout is untouched.
-
 $font-main: 'Open Sans', sans-serif;
 
-$ink: #222;
-$muted: #777;
-$line: #e4e4e4;
-$wash: #f3f3f3;
-$white: #fff;
+:root {
+  color-scheme: light dark;
+
+  --ink: #222;
+  --muted: #777;
+  --line: #e4e4e4;
+  --wash: #f3f3f3;
+  --bg: #fff;
+  --on-ink: #fff; // text on a solid --ink surface (current page disc)
+  --disabled: #bbb;
+  --overlay: rgba(255, 255, 255, .9); // scroll arrows background
+
+  @media (prefers-color-scheme: dark) {
+    --ink: #ddd;
+    --muted: #999;
+    --line: #3a3a3a;
+    --wash: #333;
+    --bg: #222;
+    --on-ink: #222;
+    --disabled: #555;
+    --overlay: rgba(34, 34, 34, .9);
+  }
+}
+
+$ink: var(--ink);
+$muted: var(--muted);
+$line: var(--line);
+$wash: var(--wash);
+$on-ink: var(--on-ink);
+$white: #fff; // only for the slideshow dots, which sit on photos in either scheme
 
 $font-main-color: $ink;
-$color-background: $white;
+$color-background: var(--bg);
 
 @mixin font-pretty {
   font-family: 'Playfair Display', serif;
@@ -31,10 +52,128 @@ body {
 header {
   margin-bottom: 3em;
 
-  // the logo is a light-grey transparent PNG made for dark backgrounds;
-  // flip it to near-black so it reads on white
-  img {
-    filter: invert(1) brightness(.15);
+}
+
+@font-face {
+  font-family: 'Playfair Logo';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src:
+    url('../../../../node_modules/fontsource-playfair-display/files/playfair-display-latin-ext-800-normal.woff2') format('woff2'),
+    url('../../../../node_modules/fontsource-playfair-display/files/playfair-display-latin-ext-800-normal.woff') format('woff');
+}
+
+.logo {
+  display: block;
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: none;
+  }
+
+  span {
+    color: var(--ink);
+  }
+
+  .logo-lockup {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: .08em;
+    font-size: 3.05rem; // the logo is ~175px wide, so it also fits the narrowest phones
+    line-height: 1;
+    text-align: center;
+  }
+
+  .logo-eye {
+    position: relative;
+    flex: none;
+    width: 2.3em;
+    height: .95em;
+
+    &::before,
+    &::after {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      border-radius: 0 100% 0 100%;
+      transform: rotate(-45deg);
+    }
+
+    &::before {
+      width: 1.62em;
+      height: 1.62em;
+      margin: -.81em 0 0 -.81em;
+      background: var(--ink);
+    }
+
+    &::after {
+      width: 1.38em;
+      height: 1.38em;
+      margin: -.69em 0 0 -.69em;
+      background: var(--bg);
+    }
+  }
+
+  .logo-iris {
+    position: absolute;
+    z-index: 1;
+    left: 50%;
+    top: 50%;
+    width: .68em;
+    height: .68em;
+    margin: -.34em 0 0 -.34em;
+    border-radius: 50%;
+    background:
+      radial-gradient(circle .04em at 30% 27%, var(--bg) 0 .04em, transparent calc(.04em + .5px)),
+      repeating-conic-gradient(from 0deg, var(--ink) 0 56deg, var(--bg) 56deg 60deg);
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 28%;
+      background: var(--bg);
+      clip-path: polygon(25% 6.7%, 75% 6.7%, 100% 50%, 75% 93.3%, 25% 93.3%, 0 50%);
+    }
+  }
+
+  .logo-text {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    text-align: center;
+  }
+
+  .logo-name {
+    font-family: 'Playfair Logo', 'Playfair Display', serif;
+    font-weight: 800;
+    letter-spacing: .08em;
+    margin-right: -.08em; // the trailing letter-spacing would otherwise off-centre the block
+  }
+
+  .logo-tagline {
+    display: flex;
+    align-items: center;
+    gap: .6em;
+    margin-top: .3em;
+    font-size: .36em;
+    font-style: italic;
+    font-weight: 600;
+    letter-spacing: .34em;
+
+    &::before,
+    &::after {
+      content: '';
+      flex: 1;
+      height: .16em;
+      background: var(--ink);
+    }
+
+    &::after {
+      margin-left: -.17em;
+    }
   }
 }
 
@@ -78,18 +217,55 @@ header {
     margin-bottom: 1em;
   }
 
-  // photos get a thin black border and are otherwise untouched (no tint, filter or hover effect)
   .frame-thumb img,
   .frame-item-thumb img {
     border: 1px solid #000;
   }
 
-  .frame-thumb-left {
-    padding-right: .4em;
+  .slideshow {
+    display: grid;
+    justify-items: center;
+    align-items: center;
   }
 
-  .frame-thumb-right {
-    padding-left: .4em;
+  .slideshow-slide {
+    grid-area: 1 / 1;
+    max-width: 100%;
+    opacity: 0;
+    pointer-events: none; // only the visible slide is clickable
+    transition: opacity var(--slideshow-fade, 1000ms) ease-in-out;
+
+    &.is-active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    position: relative;
+
+    img {
+      display: block;
+    }
+  }
+
+  .slideshow-dots {
+    position: absolute;
+    left: .7em;
+    bottom: .7em;
+    display: flex;
+    gap: .35em;
+    line-height: 0;
+  }
+
+  .slideshow-dot {
+    width: .55em;
+    height: .55em;
+    border-radius: 50%;
+    background: rgba($white, .45);
+    box-shadow: 0 0 0 1px rgba(#000, .35); // keeps the dots visible on bright photos
+
+    &.is-current {
+      background: $white;
+    }
   }
 
   .frame-description,
@@ -137,21 +313,69 @@ header {
   }
 }
 
-// The detail view wraps its images in an extra nested .container, which adds its own
-// padding and max-width and made those images 30px narrower than the list image.
-// Neutralise it so a full-width photo is the same size in both views.
 .frame-item .frame-item-image-gallery {
   max-width: none;
   padding-left: 0;
   padding-right: 0;
 }
 
+[data-scroll-target],
+[data-scroll-on-load] {
+  scroll-margin-top: 1em;
+}
+
+.scroll-arrows {
+  display: none;
+  position: fixed;
+  right: 1em;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10;
+  flex-direction: column;
+  gap: .5em;
+
+  @media (min-width: 768px) {
+    &.is-active {
+      display: flex;
+    }
+  }
+
+  .scroll-arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.4em;
+    height: 2.4em;
+    padding: 0;
+    border: 1px solid $line;
+    border-radius: 50%;
+    background: var(--overlay);
+    cursor: pointer;
+    transition: background-color .15s, opacity .15s;
+
+    &:hover:not(:disabled),
+    &:focus-visible {
+      background: $wash;
+      outline: 0;
+    }
+
+    &:disabled {
+      opacity: .3;
+      cursor: default;
+    }
+
+    // the global "* { color }" rule would otherwise paint the icon
+    span {
+      color: $ink;
+      font-size: .8em;
+    }
+  }
+}
+
 .paginator {
   margin-bottom: 3em;
 }
 
-// Pagination: small, flat and always on one line (also on a 320px screen).
-// Everything is sized in em from a small base so the whole row scales together.
 .paginator .pagination {
   flex-wrap: nowrap;
   justify-content: center;
@@ -190,12 +414,12 @@ header {
   // current page: solid dark disc
   .page-item.active .page-link {
     background: $ink;
-    color: $white;
+    color: $on-ink;
   }
 
   // disabled arrow: faded
   .page-item.disabled div.page-link {
-    color: #bbb;
+    color: var(--disabled);
   }
 
   // the "..." gap: no button, tighter
@@ -270,9 +494,35 @@ footer {
     margin-bottom: 2em;
   }
 
-  // the footer emblem is a light-grey SVG made for dark pages
-  .svg-story {
-    filter: invert(1) brightness(.5);
+  .footer-camera {
+    display: block;
+    width: 7em;
+    aspect-ratio: 200 / 124;
+    margin: 0 auto 2em auto;
+    background: $ink;
+    -webkit-mask: url('../../../images/album/rafal/camera.svg') center / contain no-repeat;
+    mask: url('../../../images/album/rafal/camera.svg') center / contain no-repeat;
+    transition: opacity .15s;
+
+    &:hover,
+    &:focus-visible {
+      opacity: .6;
+    }
+  }
+}
+
+.partner-links {
+  #promoted {
+    display: inline-block !important;
+    background: #fdfdfd;
+    padding: .6em 1em 1em 1em !important;
+    border-radius: .8em;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  .partner-links {
+    filter: invert(.85);
   }
 }
 
